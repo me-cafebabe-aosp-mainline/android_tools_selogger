@@ -149,7 +149,7 @@ std::optional<AvcDenial> ParseAvc(std::string_view message) {
 std::vector<AvcDenial> ScanLogForAvc(std::string_view text) {
     std::vector<AvcDenial> out;
     for (const std::string& line : android::base::Split(std::string(text), "\n")) {
-        std::string_view view = android::base::Trim(line);
+        std::string view = android::base::Trim(line);
         if (view.empty()) continue;
         if (auto denial = ParseAvc(view)) out.push_back(std::move(*denial));
     }
