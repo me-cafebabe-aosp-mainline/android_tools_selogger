@@ -34,9 +34,14 @@ struct AvcDenial {
 // Parses the string logd stores in the events buffer for tag "auditd", which
 // is an audit message such as
 //   type=1400 audit(0.0:12): avc:  denied  { read } for  comm="foo" ...
-// Anything that is not a denial (granted, policy load, other audit types)
-// yields nullopt.
+// Kernel logs and pstore console dumps are accepted too: a "[  1.23] "
+// prefix before `type=` or `avc:` is ignored. Anything that is not a
+// denial (granted, policy load, other audit types) yields nullopt.
 std::optional<AvcDenial> ParseAvc(std::string_view message);
+
+// Walks a kernel log, pstore console dump, or similar text and returns
+// every line that is an avc denial. Other lines are ignored.
+std::vector<AvcDenial> ScanLogForAvc(std::string_view text);
 
 // Returns the type of a security context, or an empty string if it is not one.
 std::string TypeOfContext(std::string_view context);

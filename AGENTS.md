@@ -60,8 +60,13 @@ deviations listed in "Conventions" below.
   drop count with its boot). Readers skip fields they do not know, so
   adding one does not need a new version.
 
-- `selogger dump` is a pipeline: journal -> `RunLabelers` -> `GenerateRules`
-  -> `BuildOutputFiles`. Labelers see only tuples whose target is a generic
+- `selogger dump` is a pipeline: journal + kernel log/pstore ->
+  `RunLabelers` -> `GenerateRules` -> `BuildOutputFiles`. The daemon only
+  keeps what logd still has; `dump` also parses dmesg (`klogctl`) and
+  pstore `console-ramoops` so boot denials survive a late start. `--kernel-log`
+  is the same parser on a file. `ScanLogForAvc()` lives next to `ParseAvc()`
+  and is host-tested; the device paths stay in `src/android/dump.cpp`.
+  Labelers see only tuples whose target is a generic
   fallback type and answer with new types, `*_contexts` lines and
   *retargeted* copies of the denial, so rule generation and macro
   matching run on the labels that were proposed. They run in order (daemons

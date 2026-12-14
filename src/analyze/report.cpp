@@ -64,6 +64,11 @@ std::string Review(const ReportInput& input) {
                " audit messages**, so denials are missing. Raise `collect_audit_rate`, or make the "
                "domains you are working on permissive, and exercise the device again\n";
     }
+    if (input.kernel_log_denials > 0) {
+        out += "- " + std::to_string(input.kernel_log_denials) +
+               " denials were merged from the kernel log or pstore (boot denials logd no "
+               "longer has)\n";
+    }
 
     std::map<std::string, std::vector<std::string>> by_domain;
     for (const ReviewNote& note : input.labels.notes) by_domain[note.domain].push_back(note.text);

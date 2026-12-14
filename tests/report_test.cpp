@@ -96,6 +96,14 @@ TEST(ReportTest, NoLossLineWithoutLoss) {
     RuleSet rules;
     std::string review = BuildOutputFiles({{}, labels, rules, 0}).at("REVIEW.md");
     EXPECT_EQ(review.find("dropped"), std::string::npos);
+    EXPECT_EQ(review.find("kernel log or pstore"), std::string::npos);
+}
+
+TEST(ReportTest, KernelLogMergeLine) {
+    LabelPlan labels;
+    RuleSet rules;
+    std::string review = BuildOutputFiles({{}, labels, rules, 0, 7}).at("REVIEW.md");
+    EXPECT_NE(review.find("7 denials were merged from the kernel log or pstore"), std::string::npos);
 }
 
 TEST(ReportTest, FormatTuplesIsSortedAndShowsHints) {

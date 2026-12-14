@@ -23,7 +23,7 @@ constexpr char kUsage[] =
         "Commands:\n"
         "  daemon [--config FILE]  run the collector (started by init)\n"
         "  status                  show what the collector has seen\n"
-        "  dump [--out-dir DIR]    write sepolicy for the collected denials (see dump )\n"
+        "  dump [--out-dir DIR]    write sepolicy for collected denials (also dmesg/pstore)\n"
         "  flush                   write pending counters to disk\n"
         "  clear                   forget all collected denials\n"
         "  collect on|off          raise or restore the kernel audit rate limit\n";

@@ -116,4 +116,22 @@ TEST(AvcTest, DecodeAuditHex) {
     EXPECT_FALSE(DecodeAuditHex("0001").has_value());  // control characters
 }
 
+TEST(AvcTest, ScanLogForAvcSkipsNoiseAndKeepsDmesgPrefix) {
+    const char kLog[] =
+            "some other line\n"
+            "[    5.750414] type=1400 audit(1797203274.506:3): avc:  denied  { setattr } for  "
+            "comm=\"init\" name=\"rawdump\" scontext=u:r:vendor_init:s0 "
+            "tcontext=u:object_r:vendor_rawdump_block_device:s0 tclass=lnk_file permissive=1\n"
+            "type=1403 audit(0.0:7): policy loaded auid=4294967295\n"
+            "avc:  denied  { read } for scontext=u:r:hal_foo:s0 "
+            "tcontext=u:object_r:vendor_file:s0 tclass=file permissive=0\n";
+    auto denials = ScanLogForAvc(kLog);
+    ASSERT_EQ(denials.size(), 2u);
+    EXPECT_EQ(denials[0].stype, "vendor_init");
+    EXPECT_EQ(denials[0].ttype, "vendor_rawdump_block_device");
+    EXPECT_EQ(denials[0].tclass, "lnk_file");
+    EXPECT_EQ(denials[0].Get("name"), "rawdump");
+    EXPECT_EQ(denials[1].stype, "hal_foo");
+}
+
 }  // namespace selogger

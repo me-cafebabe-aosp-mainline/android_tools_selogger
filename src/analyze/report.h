@@ -23,6 +23,8 @@ struct ReportInput {
     const RuleSet& rules;
     // Denials the kernel dropped, if the daemon knows.
     uint64_t kernel_lost = 0;
+    // avc lines merged into this dump from dmesg or pstore, not from logd.
+    uint64_t kernel_log_denials = 0;
 };
 
 // The files to write, by relative path: "vendor/<domain>.te",

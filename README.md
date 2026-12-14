@@ -52,6 +52,11 @@ dropped because of its rate limit. If it is not zero, exercise the device
 again after raising `collect_audit_rate`, or put the domain you are
 working on in permissive mode while you collect.
 
+`dump` also reads the current kernel log and pstore `console-ramoops`.
+Boot denials that have already left logd's buffer are still there.
+`--kernel-log FILE` adds a log you already pulled; `--no-kernel-log`
+skips the device buffers.
+
 ## Getting policy out of it
 
 ```sh
@@ -234,6 +239,8 @@ Properties: `vendor.selogger.state` is `collecting`, `idle` or `stopped`.
   process usually stops at the first denial, so one run does not find
   everything. Collect, apply, rebuild, repeat; `permissive <domain>;` in
   the policy of the domain you work on shows all of its denials at once.
+  Starting the daemon hours after boot still gets the rest of dmesg and
+  the previous boot's pstore console, because `dump` reads those too.
 - `dontaudit` rules hide denials. Build the policy without them (for
   example `secilc --disable-dontaudit`) in a collection build if you
   suspect it.
